@@ -469,7 +469,7 @@ a:hover { color: #86dcae; }
 }
 
 /* Contact */
-.contact-lead { max-width: 34rem; color: var(--muted); }
+.contact-lead { max-width: 52rem; color: var(--muted); }
 .contact-list {
   margin-top: 2rem;
   display: grid;
@@ -563,3 +563,7 @@ a:hover { color: #86dcae; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+/* Tech stack pills inside the timeline */
+.timeline .tags { margin: 1.1rem 0 0; }
+.timeline .tags li { margin-top: 0; padding: 0.2rem 0.65rem; }
+.timeline .tags li::before { content: none; }
