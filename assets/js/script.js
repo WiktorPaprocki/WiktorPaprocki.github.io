@@ -51,6 +51,9 @@
     })
     .filter(Boolean);
 
+  // Sub-pages (e.g. project pages) have no in-page sections to track
+  if (!sections.length) return;
+
   function setActive(id) {
     links.forEach(function (link) {
       var on = link.getAttribute('href') === '#' + id;
