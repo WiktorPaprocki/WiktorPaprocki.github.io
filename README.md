@@ -6,7 +6,8 @@ Static site (HTML, CSS, a little JavaScript). No build step, no external request
 
 ## Structure
 
-- `index.html`: all content
+- `index.html`: all content of the home page
+- `projects/<project-name>/index.html`: one sub-page per project (README-style write-up, screenshots, links). Linked from the project cards on the home page
 - `assets/css/style.css`: styles and design tokens (colors and fonts are at the top, in `:root`)
 - `assets/js/script.js`: mobile menu and active nav link
 - `assets/fonts/`: Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono (SIL Open Font License)

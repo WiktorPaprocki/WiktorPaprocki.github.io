@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Management Project | Wiktor Paprocki</title>
+  <meta name="description" content="Executive sales report built with SQL Server and Power BI on AdventureWorks: sales and orders vs budget, year-over-year analysis, DAX user-defined functions.">
+  <meta name="author" content="Wiktor Paprocki">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1411">
+  <link rel="canonical" href="https://wiktorpaprocki.github.io/projects/sales-management-project/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sales Management Project | Wiktor Paprocki">
+  <meta property="og:description" content="Executive sales report built with SQL Server and Power BI on AdventureWorks: sales and orders vs budget, year-over-year analysis, DAX user-defined functions.">
+  <meta property="og:url" content="https://wiktorpaprocki.github.io/projects/sales-management-project/">
+  <meta property="og:image" content="https://wiktorpaprocki.github.io/images/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+
+  <script>document.documentElement.className = 'js';</script>
+
+  <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Wiktor Paprocki, home page">Wiktor Paprocki</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../index.html#about">About</a></li>
+          <li><a href="../../index.html#skills">Skills</a></li>
+          <li><a href="../../index.html#experience">Experience</a></li>
+          <li><a href="../../index.html#projects" class="is-active" aria-current="page">Projects</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project-page">
+    <section class="page-head">
+      <div class="container">
+        <a class="back-link" href="../../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+        <h1>Sales Management Project</h1>
+        <p class="project-lead">An executive sales report for sales managers, built with SQL Server and Power BI on the AdventureWorks data warehouse. It covers internet sales for 2021-2022, with a sales value budget, an orders budget and year-over-year analysis.</p>
+        <ul class="tags"><li>SQL Server (SSMS)</li><li>T-SQL</li><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Excel</li><li>Git</li><li>GitHub</li></ul>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/WiktorPaprocki/Sales-Management-Project" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="button button-ghost" href="../../index.html#projects">Back to projects</a>
+        </div>
+        <figure class="shot project-cover">
+          <img src="../../images/projects/sales-overview.webp" width="1400" height="789" alt="Sales Overview report page with total budget, total sales value, sales versus budget, monthly trends, and sales by product category">
+        </figure>
+        <dl class="facts facts-row"><div><dt>Source</dt><dd>AdventureWorksDW2019</dd></div><div><dt>Period</dt><dd>2021-2022</dd></div><div><dt>Report pages</dt><dd>2 (Sales Overview, Customer Details)</dd></div><div><dt>Format</dt><dd>Power BI PBIP project</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Overview</h2>
+        <div class="prose">
+          <p>The business request was an executive sales report for sales managers. From it I defined four user stories and used their acceptance criteria to check the work throughout the project.</p>
+          <p>The data comes from the <a href="https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver15&amp;tabs=ssms" target="_blank" rel="noopener noreferrer">AdventureWorks sample databases<span class="visually-hidden"> (opens in a new tab)</span></a>: the <code>AdventureWorksDW2019</code> data warehouse restored from the Microsoft <code>.bak</code> file on SQL Server Express. The sample contains orders from 2010-2014, so the SQL views shift all dates by +9 years and the report works on 2021-2022.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Business request and user stories</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">No #</th><th scope="col">As a (role)</th><th scope="col">I want (request / demand)</th><th scope="col">So that I (user value)</th><th scope="col">Acceptance criteria</th></tr></thead>
+            <tbody><tr><td data-label="No #">1</td><td data-label="As a (role)">Sales Manager</td><td data-label="I want">A dashboard overview of Internet Sales</td><td data-label="So that I">Can better follow which customers and products sell the best</td><td data-label="Acceptance criteria">A Power BI dashboard which updates data once a day</td></tr><tr><td data-label="No #">2</td><td data-label="As a (role)">Sales Representative</td><td data-label="I want">A detailed overview of Internet Sales per Customer</td><td data-label="So that I">Can follow up with customers who buy the most and sell more to them</td><td data-label="Acceptance criteria">A Power BI dashboard which allows me to filter data for each customer</td></tr><tr><td data-label="No #">3</td><td data-label="As a (role)">Sales Representative</td><td data-label="I want">A detailed overview of Internet Sales per Product</td><td data-label="So that I">Can follow up on the products that sell the most</td><td data-label="Acceptance criteria">A Power BI dashboard which allows me to filter data for each product</td></tr><tr><td data-label="No #">4</td><td data-label="As a (role)">Sales Manager</td><td data-label="I want">A dashboard overview of Internet Sales vs budget</td><td data-label="So that I">Can follow sales over time against budget</td><td data-label="Acceptance criteria">A Power BI dashboard with graphs comparing sales against budget</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="report">
+      <div class="container">
+        <h2>The Power BI report</h2>
+        <div class="prose">
+          <p>The finished report has two pages. Each can be switched between <strong>Number of Orders</strong> and <strong>Sales Value</strong> with a field parameter, so every chart responds to the selected metric. Click a screenshot to open it full size.</p>
+        </div>
+
+        <h3 class="shots-heading">1. Sales Overview</h3>
+        <div class="shots-grid">
+          <figure class="shot"><a href="https://github.com/user-attachments/assets/3d5f2050-6803-40fd-a083-5f2ccf4a56a7" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/3d5f2050-6803-40fd-a083-5f2ccf4a56a7" loading="lazy" alt="Sales Overview page of the Power BI report with the metric set to number of orders"></a><figcaption>Sales Overview, by number of orders</figcaption></figure>
+          <figure class="shot"><a href="https://github.com/user-attachments/assets/373573c5-9e6e-41f9-af0f-951b33e296e0" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/373573c5-9e6e-41f9-af0f-951b33e296e0" loading="lazy" alt="Sales Overview page of the Power BI report with the metric set to sales value"></a><figcaption>Sales Overview, by sales value</figcaption></figure>
+        </div>
+
+        <h3 class="shots-heading">2. Customer Details</h3>
+        <div class="shots-grid">
+          <figure class="shot"><a href="https://github.com/user-attachments/assets/8315914c-e907-4b59-ba75-539f31ff3d08" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/8315914c-e907-4b59-ba75-539f31ff3d08" loading="lazy" alt="Customer Details page of the Power BI report with the metric set to number of orders"></a><figcaption>Customer Details, by number of orders</figcaption></figure>
+          <figure class="shot"><a href="https://github.com/user-attachments/assets/d32f626f-8f40-412c-8fe3-b19f696be57a" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/d32f626f-8f40-412c-8fe3-b19f696be57a" loading="lazy" alt="Customer Details page of the Power BI report with the metric set to sales value"></a><figcaption>Customer Details, by sales value</figcaption></figure>
+        </div>
+
+        <!-- VIDEO WALKTHROUGH (add when recorded):
+        <h3 class="shots-heading">Video walkthrough</h3>
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Sales Management Project walkthrough" loading="lazy" allowfullscreen></iframe>
+        </div>
+        For a self-hosted file use: <video controls preload="metadata" poster="../../images/projects/sales-overview.webp"><source src="walkthrough.mp4" type="video/mp4"></video>
+        -->
+
+        <h3 class="shots-heading">Highlights</h3>
+        <ul class="about-list prose-list">
+          <li>Field parameter to switch charts between Number of Orders and Sales Value.</li>
+          <li>Top 10 customers and top 10 products charts that respond to the selected metric.</li>
+          <li>Sales vs budget and orders vs budget comparison over time, with variance and attainment.</li>
+          <li>Year-over-year comparison for sales, orders, customers and budgets.</li>
+          <li>Slicers for date, city, product, category and subcategory.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Data model</h2>
+        <div class="prose">
+          <p>I connected Power BI to MS SQL Server, imported the tables and the budget files, created the relationships, built a Calendar table with DAX and set proper data types. The model is a star schema:</p>
+        </div>
+        <ul class="about-list prose-list">
+          <li><strong>Facts:</strong> <code>fact_internet_sales</code>, <code>fact_budget</code>, <code>fact_budget_orders</code></li>
+          <li><strong>Dimensions:</strong> <code>dim_calendar</code>, <code>dim_customer</code>, <code>dim_product</code>, <code>dim_customer_city</code></li>
+          <li><strong>Field parameter:</strong> <code>param_metric</code></li>
+          <li><strong>Measures:</strong> stored in <code>_measures</code></li>
+        </ul>
+        <div class="shots-grid shots-single">
+          <figure class="shot"><a href="https://github.com/user-attachments/assets/69975825-ae7f-420e-b24a-8ca7e732d9aa" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/69975825-ae7f-420e-b24a-8ca7e732d9aa" loading="lazy" alt="Power BI data model diagram showing the star schema of the Sales Management Project"></a><figcaption>Data model (star schema)</figcaption></figure>
+        </div>
+
+        <h3 class="shots-heading">Budgets</h3>
+        <p class="prose-p">Both budgets are sample (synthetic) CSV files connected to the data model:</p>
+        <ul class="about-list prose-list">
+          <li><code>fact_budget.csv</code>: sales value budget, one row per month x customer city x product (2021-2022, total 22.04M).</li>
+          <li><code>fact_budget_orders.csv</code>: orders budget, one row per month x customer city (2021-2022, total 23.7K orders). It has no product breakdown, because one order can contain several products, so orders are not additive across products.</li>
+        </ul>
+
+        <h3 class="shots-heading">DAX user-defined functions</h3>
+        <p class="prose-p">Repeated time intelligence logic is written once as DAX user-defined functions (UDFs) and reused by the measures:</p>
+        <ul class="about-list prose-list">
+          <li><code>previous_year</code>: value for the same period one year earlier (blank when the previous period is not fully in the data).</li>
+          <li><code>vs_previous_year</code>: percentage change versus the previous year.</li>
+          <li><code>vs_previous_month</code>: percentage change versus the previous month.</li>
+          <li><code>difference_vs_previous_year</code>: difference versus the previous year, in percentage points for ratios.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>SQL: cleaning, transformation and exploration</h2>
+        <div class="prose">
+          <p>The data model is built from two SQL views and one product query. I also explored the data and made a preliminary analysis in MS SQL Server (see <a href="https://github.com/WiktorPaprocki/Sales-Management-Project/blob/main/SQL%20Data%20Exploration.sql" target="_blank" rel="noopener noreferrer">SQL Data Exploration.sql<span class="visually-hidden"> (opens in a new tab)</span></a>).</p>
+        </div>
+        <ul class="about-list prose-list">
+          <li><code>dbo.v_fact_internet_sales</code>: view on <code>FactInternetSales</code>, columns renamed to snake_case, dates shifted by +9 years.</li>
+          <li><code>dbo.v_dim_customer</code>: view on <code>DimCustomer</code> joined to <code>DimGeography</code> for the customer city.</li>
+          <li>Product query (in Power Query): <code>DimProduct</code> joined to subcategory and category, with the status <code>Outdated</code> where the source status is empty.</li>
+        </ul>
+        <details class="code-details">
+          <summary>Views (T-SQL)</summary>
+          <figure class="code-block"><figcaption>SQL Server, AdventureWorksDW2019</figcaption><pre><code>USE AdventureWorksDW2019;
+GO
+
+CREATE OR ALTER VIEW dbo.v_fact_internet_sales AS
+SELECT
+    ProductKey                                AS product_key,
+    CAST(DATEADD(YEAR, 9, OrderDate) AS date) AS order_date,
+    CAST(DATEADD(YEAR, 9, DueDate)   AS date) AS due_date,
+    CAST(DATEADD(YEAR, 9, ShipDate)  AS date) AS ship_date,
+    CustomerKey                               AS customer_key,
+    SalesOrderNumber                          AS sales_order_number,
+    SalesAmount                               AS sales_amount
+FROM dbo.FactInternetSales;
+GO
+
+CREATE OR ALTER VIEW dbo.v_dim_customer AS
+SELECT
+    cust.CustomerKey                                         AS customer_key,
+    cust.FirstName                                           AS first_name,
+    cust.LastName                                            AS last_name,
+    cust.FirstName + &#x27; &#x27; + cust.LastName                     AS full_name,
+    CAST(DATEADD(YEAR, 9, cust.DateFirstPurchase) AS date)   AS date_first_purchase,
+    cust.YearlyIncome                                        AS yearly_income,
+    cust.CommuteDistance                                     AS commute_distance,
+    geo.City                                                 AS customer_city
+FROM dbo.DimCustomer AS cust
+LEFT JOIN dbo.DimGeography AS geo
+    ON geo.GeographyKey = cust.GeographyKey;
+GO</code></pre></figure>
+        </details>
+        <details class="code-details">
+          <summary>Queries used in Power Query</summary>
+          <p class="prose-p">Power BI reads the data with native queries (server <code>localhost\SQLEXPRESS</code>, database <code>AdventureWorksDW2019</code>). The date filter of the fact table is applied here, with a date literal that does not depend on the language setting.</p>
+          <figure class="code-block"><figcaption>Native queries</figcaption><pre><code>-- Fact_Internet_Sales
+SELECT *
+FROM dbo.v_fact_internet_sales
+WHERE order_date BETWEEN &#x27;20210101&#x27; AND &#x27;20221231&#x27;;
+
+-- Dim_Customer
+SELECT *
+FROM dbo.v_dim_customer;
+
+-- Dim_Products
+SELECT
+    prod.ProductKey                     AS product_key,
+    prod.ProductAlternateKey            AS product_code,
+    prod.EnglishProductName             AS product_name,
+    prod.Color                          AS product_color,
+    prod.Size                           AS product_size,
+    prod.ProductLine                    AS product_line,
+    prod.ModelName                      AS product_model_name,
+    prod.EnglishDescription             AS product_description,
+    sub.EnglishProductSubcategoryName   AS product_subcategory,
+    cat.EnglishProductCategoryName      AS product_category,
+    COALESCE(prod.Status, &#x27;Outdated&#x27;)   AS product_status
+FROM dbo.DimProduct AS prod
+LEFT JOIN dbo.DimProductSubcategory AS sub
+    ON prod.ProductSubcategoryKey = sub.ProductSubcategoryKey
+LEFT JOIN dbo.DimProductCategory AS cat
+    ON sub.ProductCategoryKey = cat.ProductCategoryKey;</code></pre></figure>
+        </details>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Key insights</h2>
+        <p class="prose-p">Figures are for 2022 unless stated otherwise.</p>
+        <div class="insights">
+          <article class="insight">
+            <h3>Sales vs budget</h3>
+            <ul>
+              <li><strong>Sales finished the year slightly above budget.</strong> Total sales value reached 16.35M against a budget of 16.17M (+181.55K, about +1.1%).</li>
+              <li><strong>The year started below plan and ended above it.</strong> Sales were under budget from January to April (the biggest gap was in February: 0.77M vs 1.00M). June was the strongest overperformance month (1.64M vs 1.35M), and December closed above budget (1.87M vs 1.80M).</li>
+              <li><strong>Strong growth over the year.</strong> Monthly sales value more than doubled (0.86M in January to 1.87M in December), while the monthly number of orders grew about 3.5x (from roughly 0.6K to 2.2K).</li>
+              <li><strong>Orders grew faster than value</strong> (3.5x vs 2.2x over the year), which fits the high share of cheap, high-volume accessories in the order count.</li>
+            </ul>
+          </article>
+          <article class="insight">
+            <h3>Year over year (2022 vs 2021)</h3>
+            <ul>
+              <li><strong>Sales value grew by 179.9%</strong> (5.84M to 16.35M), the number of orders by 551.2% (3.3K to 21.3K) and the number of customers by 435.5%. The average number of orders per customer grew by 21.6%.</li>
+              <li><strong>2021 was close to plan:</strong> sales of 5.84M against a budget of 5.87M (-0.5%) and 3,269 orders against a budget of 3,470 (-5.8%). In 2022 orders were 5.2% above budget (21,289 vs 20,230).</li>
+            </ul>
+          </article>
+          <article class="insight">
+            <h3>Products</h3>
+            <ul>
+              <li><strong>Bikes generate almost all the revenue.</strong> Bikes account for 93.9% of sales value (15.36M) but only 28.4% of orders by category. Accessories are the opposite: 50.8% of orders by category, but only 4.1% of value (0.67M). Clothing is 20.8% of orders by category and just 2.0% of value (0.32M). An order can contain several categories, so the category counts add up to more than the 21.3K orders.</li>
+              <li><strong>Volume leaders and value leaders are different products.</strong> The top 10 products by number of orders are low-priced accessories and clothing (Water Bottle - 30 oz., Patch Kit/8 Patches, Mountain Tire Tube). The top 10 by sales value are all bike models, with the six best Mountain bike variants making 0.90-0.97M each, followed by Touring and Road-350 models at around 0.4M.</li>
+            </ul>
+          </article>
+          <article class="insight">
+            <h3>Customers</h3>
+            <ul>
+              <li><strong>The customer base is broad, not concentrated.</strong> There are 17.4K customers and 21.3K orders (about 1.2 orders per customer), with average revenue of roughly 940 per customer. The top 10 customers by sales value (9.2K-10.9K each, led by Maurice Shan at 10.9K) together make up only about 0.6% of total sales value.</li>
+              <li><strong>Frequent buyers are not the biggest spenders.</strong> None of the top 10 customers by number of orders (24-27 purchases, led by Fernando Barnes) appear in the top 10 by sales value.</li>
+              <li><strong>Sales are geographically concentrated</strong> in the US (West Coast and East) and Western Europe, with a few isolated locations in Australia and the Indian Ocean.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Documentation</h2>
+        <div class="doc-links">
+          <a class="doc-card" href="https://github.com/WiktorPaprocki/Sales-Management-Project/blob/main/Sales%20Management%20Report%20Documentation.docx" target="_blank" rel="noopener noreferrer">
+            <strong>Technical documentation</strong>
+            <span>Data sources, SQL views, data model, data dictionary, all measures, UDFs, conventions, limitations and troubleshooting.</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <a class="doc-card" href="https://github.com/WiktorPaprocki/Sales-Management-Project/blob/main/Sales%20Management%20Report%20User%20Guide.docx" target="_blank" rel="noopener noreferrer">
+            <strong>User guide</strong>
+            <span>How to navigate the report, use the filters and the metric selector, and read the numbers.</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+        <p class="prose-p">The technical documentation and the user guide were drafted with Claude Desktop (Anthropic) connected to the semantic model, and then reviewed, adjusted and edited by me.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container page-nav">
+        <a class="button button-ghost" href="../../index.html#projects"><span aria-hidden="true">&larr;&nbsp;</span>All projects</a>
+        <a class="button button-primary" href="https://github.com/WiktorPaprocki/Sales-Management-Project" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Wiktor Paprocki</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/script.js" defer></script>
+</body>
+</html>
