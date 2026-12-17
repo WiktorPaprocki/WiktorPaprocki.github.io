@@ -12,6 +12,7 @@ Static site (HTML, CSS, a little JavaScript). No build step, no external request
 - `assets/js/script.js`: mobile menu and active nav link
 - `assets/fonts/`: Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono (SIL Open Font License)
 - `images/projects/`: project screenshots (WebP)
+- `videos/`: looping project walkthroughs (MP4, H.264, no audio)
 
 ## Local preview
 

@@ -96,3 +96,35 @@
     }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 }).observe(hero);
   }
 })();
+
+
+/* Looping project videos: play only while visible, and respect "reduce motion" */
+(function () {
+  'use strict';
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video[loop]'));
+  if (!videos.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    videos.forEach(function (v) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var v = entry.target;
+      if (entry.isIntersecting) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+  videos.forEach(function (v) { io.observe(v); });
+})();

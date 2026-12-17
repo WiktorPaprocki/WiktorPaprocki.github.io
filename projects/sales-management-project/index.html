@@ -56,9 +56,44 @@
           <a class="button button-ghost" href="../../index.html#projects">Back to projects</a>
         </div>
         <figure class="shot project-cover">
-          <img src="../../images/projects/sales-overview.webp" width="1400" height="789" alt="Sales Overview report page with total budget, total sales value, sales versus budget, monthly trends, and sales by product category">
+          <video autoplay muted loop playsinline controls preload="metadata" width="1600" height="898"
+                 poster="../../images/projects/sales-management-poster.webp"
+                 aria-label="Screen recording of the Sales Management Power BI report: switching between Sales Overview and Customer Details, filters, and the metric selector">
+            <source src="../../videos/sales-management-demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this video. <a href="../../videos/sales-management-demo.mp4">Download it</a>.</p>
+          </video>
         </figure>
         <dl class="facts facts-row"><div><dt>Source</dt><dd>AdventureWorksDW2019</dd></div><div><dt>Period</dt><dd>2021-2022</dd></div><div><dt>Report pages</dt><dd>2 (Sales Overview, Customer Details)</dd></div><div><dt>Format</dt><dd>Power BI PBIP project</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="page-section" id="report">
+      <div class="container">
+        <h2>The Power BI report</h2>
+        <div class="prose">
+          <p>The finished report has two pages. Each can be switched between <strong>Number of Orders</strong> and <strong>Sales Value</strong> with a field parameter, so every chart responds to the selected metric. Click a screenshot to open it full size.</p>
+        </div>
+
+        <h3 class="shots-heading">1. Sales Overview</h3>
+        <div class="shots-grid">
+          <figure class="shot"><a href="../../images/projects/sales-management/overview-orders.webp" target="_blank" rel="noopener noreferrer"><img src="../../images/projects/sales-management/overview-orders.webp" width="1860" height="1041" loading="lazy" alt="Sales Overview page of the Power BI report with the metric set to number of orders"></a><figcaption>Sales Overview, by number of orders</figcaption></figure>
+          <figure class="shot"><a href="../../images/projects/sales-management/overview-value.webp" target="_blank" rel="noopener noreferrer"><img src="../../images/projects/sales-management/overview-value.webp" width="1856" height="1041" loading="lazy" alt="Sales Overview page of the Power BI report with the metric set to sales value"></a><figcaption>Sales Overview, by sales value</figcaption></figure>
+        </div>
+
+        <h3 class="shots-heading">2. Customer Details</h3>
+        <div class="shots-grid">
+          <figure class="shot"><a href="../../images/projects/sales-management/customers-orders.webp" target="_blank" rel="noopener noreferrer"><img src="../../images/projects/sales-management/customers-orders.webp" width="1857" height="1043" loading="lazy" alt="Customer Details page of the Power BI report with the metric set to number of orders"></a><figcaption>Customer Details, by number of orders</figcaption></figure>
+          <figure class="shot"><a href="../../images/projects/sales-management/customers-value.webp" target="_blank" rel="noopener noreferrer"><img src="../../images/projects/sales-management/customers-value.webp" width="1858" height="1043" loading="lazy" alt="Customer Details page of the Power BI report with the metric set to sales value"></a><figcaption>Customer Details, by sales value</figcaption></figure>
+        </div>
+
+        <h3 class="shots-heading">Highlights</h3>
+        <ul class="about-list prose-list">
+          <li>Field parameter to switch charts between Number of Orders and Sales Value.</li>
+          <li>Top 10 customers and top 10 products charts that respond to the selected metric.</li>
+          <li>Sales vs budget and orders vs budget comparison over time, with variance and attainment.</li>
+          <li>Year-over-year comparison for sales, orders, customers and budgets.</li>
+          <li>Slicers for date, city, product, category and subcategory.</li>
+        </ul>
       </div>
     </section>
 
@@ -84,43 +119,7 @@
       </div>
     </section>
 
-    <section class="page-section" id="report">
-      <div class="container">
-        <h2>The Power BI report</h2>
-        <div class="prose">
-          <p>The finished report has two pages. Each can be switched between <strong>Number of Orders</strong> and <strong>Sales Value</strong> with a field parameter, so every chart responds to the selected metric. Click a screenshot to open it full size.</p>
-        </div>
-
-        <h3 class="shots-heading">1. Sales Overview</h3>
-        <div class="shots-grid">
-          <figure class="shot"><a href="https://github.com/user-attachments/assets/3d5f2050-6803-40fd-a083-5f2ccf4a56a7" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/3d5f2050-6803-40fd-a083-5f2ccf4a56a7" loading="lazy" alt="Sales Overview page of the Power BI report with the metric set to number of orders"></a><figcaption>Sales Overview, by number of orders</figcaption></figure>
-          <figure class="shot"><a href="https://github.com/user-attachments/assets/373573c5-9e6e-41f9-af0f-951b33e296e0" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/373573c5-9e6e-41f9-af0f-951b33e296e0" loading="lazy" alt="Sales Overview page of the Power BI report with the metric set to sales value"></a><figcaption>Sales Overview, by sales value</figcaption></figure>
-        </div>
-
-        <h3 class="shots-heading">2. Customer Details</h3>
-        <div class="shots-grid">
-          <figure class="shot"><a href="https://github.com/user-attachments/assets/8315914c-e907-4b59-ba75-539f31ff3d08" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/8315914c-e907-4b59-ba75-539f31ff3d08" loading="lazy" alt="Customer Details page of the Power BI report with the metric set to number of orders"></a><figcaption>Customer Details, by number of orders</figcaption></figure>
-          <figure class="shot"><a href="https://github.com/user-attachments/assets/d32f626f-8f40-412c-8fe3-b19f696be57a" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/d32f626f-8f40-412c-8fe3-b19f696be57a" loading="lazy" alt="Customer Details page of the Power BI report with the metric set to sales value"></a><figcaption>Customer Details, by sales value</figcaption></figure>
-        </div>
-
-        <!-- VIDEO WALKTHROUGH (add when recorded):
-        <h3 class="shots-heading">Video walkthrough</h3>
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Sales Management Project walkthrough" loading="lazy" allowfullscreen></iframe>
-        </div>
-        For a self-hosted file use: <video controls preload="metadata" poster="../../images/projects/sales-overview.webp"><source src="walkthrough.mp4" type="video/mp4"></video>
-        -->
-
-        <h3 class="shots-heading">Highlights</h3>
-        <ul class="about-list prose-list">
-          <li>Field parameter to switch charts between Number of Orders and Sales Value.</li>
-          <li>Top 10 customers and top 10 products charts that respond to the selected metric.</li>
-          <li>Sales vs budget and orders vs budget comparison over time, with variance and attainment.</li>
-          <li>Year-over-year comparison for sales, orders, customers and budgets.</li>
-          <li>Slicers for date, city, product, category and subcategory.</li>
-        </ul>
-      </div>
-    </section>
+    
 
     <section class="page-section">
       <div class="container">
