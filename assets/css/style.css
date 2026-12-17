@@ -739,3 +739,12 @@ pre code { padding: 0; background: none; border: 0; overflow-wrap: normal; font-
   .data-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.8rem; }
   .page-nav .button { flex: 1 1 100%; }
 }
+
+
+/* ==========================================================================
+   Project videos
+   ========================================================================== */
+.shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--panel); }
+.shot a { display: block; }
+.featured-video { margin: 0; }
+.project-cover video { aspect-ratio: 1600 / 898; }
